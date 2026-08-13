@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Aprenda Mais Sobre Jogos</title>
+
+    <style>
+
+        /* ========================= */
+        /* CONFIGURAÇÕES GERAIS */
+        /* ========================= */
+
+        body {
+            background-color: #101820;
+            color: #e8e8e8;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* ========================= */
+        /* TÍTULOS */
+        /* ========================= */
+
+        h1 {
+            color: #00e5ff;
+            font-family: Georgia, serif;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        h1 em {
+            color: #ffcc00;
+        }
+
+        h2 {
+            color: #b8c7d9;
+            font-family: "Trebuchet MS", sans-serif;
+        }
+
+        /* ========================= */
+        /* PARÁGRAFOS */
+        /* ========================= */
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #d5d5d5;
+        }
+
+        strong {
+            color: #00e5ff;
+        }
+
+        /* ========================= */
+        /* LINHA */
+        /* ========================= */
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #00e5ff;
+            margin: 20px 0;
+        }
+
+        /* ========================= */
+        /* IMAGENS */
+        /* ========================= */
+
+        img {
+            max-width: 100%;
+            border-radius: 15px;
+            border: 3px solid #00e5ff;
+            box-shadow: 0px 5px 20px #000;
+            margin-bottom: 15px;
+        }
+
+        /* ========================= */
+        /* BANNERS DOS JOGOS */
+        /* ========================= */
+
+        .banner-jogo {
+            width: 656px;
+            height: 369px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #00e5ff;
+            box-shadow: 0px 5px 20px #000;
+            margin-bottom: 15px;
+        }
+
+        /* ========================= */
+        /* POKÉMON LEGENDS Z-A */
+        /* ========================= */
+
+        .pokemon-img {
+            width: 600px;
+            height: 369px;
+            object-fit: cover;
+        }
+
+        /* ========================= */
+        /* LISTAS */
+        /* ========================= */
+
+        ul {
+            background-color: #17232e;
+            border-left: 5px solid #00e5ff;
+            padding: 20px 35px;
+            border-radius: 10px;
+            max-width: 900px;
+        }
+
+        li {
+            margin: 12px 0;
+            color: #dce6f2;
+            font-size: 16px;
+        }
+
+        li::marker {
+            color: #ffcc00;
+        }
+
+        /* ========================= */
+        /* LINKS */
+        /* ========================= */
+
+        a {
+            display: inline-block;
+            background-color: #00a8cc;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 10px 0 25px 0;
+            transition: 0.3s;
+            box-shadow: 0px 4px 10px #000;
+        }
+
+        a:hover {
+            background-color: #ffcc00;
+            color: #101820;
+            transform: scale(1.05);
+        }
+
+        /* ========================= */
+        /* CAIXA DOS JOGOS */
+        /* ========================= */
+
+        .jogo {
+            background-color: #0d151c;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 15px;
+            box-shadow: 0px 5px 20px #000;
+            text-align: center;
+        }
+
+        /* ========================= */
+        /* PESQUISA */
+        /* ========================= */
+
+        .area-pesquisa {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin: 20px 0 30px 0;
+        }
+
+        #pesquisa-jogo {
+            width: 280px;
+            padding: 12px 15px;
+            border: 2px solid #00e5ff;
+            border-radius: 8px;
+            background-color: #17232e;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            box-shadow: 0px 4px 10px #000;
+        }
+
+        #pesquisa-jogo::placeholder {
+            color: #b8c7d9;
+        }
+
+        #pesquisa-jogo:focus {
+            border-color: #ffcc00;
+        }
+
+        /* ========================= */
+        /* ESCONDER INFORMAÇÕES */
+        /* ========================= */
+
+        .jogo h1 {
+            display: none;
+        }
+
+        .jogo ul {
+            display: none;
+        }
+
+        .jogo a {
+            display: none;
+        }
+
+        /* ========================= */
+        /* BOTÃO INFORMAÇÕES */
+        /* ========================= */
+
+        .botao-informacoes {
+            display: inline-block;
+            background-color: #00a8cc;
+            color: white;
+            border: none;
+            font-weight: bold;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 5px auto 10px auto;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0px 4px 10px #000;
+            font-size: 16px;
+        }
+
+        .botao-informacoes:hover {
+            background-color: #ffcc00;
+            color: #101820;
+            transform: scale(1.05);
+        }
+
+        /* ========================= */
+        /* MOSTRAR INFORMAÇÕES */
+        /* ========================= */
+
+        .jogo.mostrar-informacoes h1 {
+            display: block;
+        }
+
+        .jogo.mostrar-informacoes ul {
+            display: block;
+            text-align: left;
+        }
+
+        .jogo.mostrar-informacoes a {
+            display: inline-block;
+        }
+
+        /* ========================= */
+        /* PESQUISA - ESCONDER JOGOS */
+        /* ========================= */
+
+        .jogo.oculto-pesquisa {
+            display: none;
+        }
+
+        /* ========================= */
+        /* RESPONSIVIDADE */
+        /* ========================= */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .banner-jogo,
+            .pokemon-img {
+                width: 100%;
+                height: auto;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            h2 {
+                font-size: 20px;
+            }
+
+            .area-pesquisa {
+                justify-content: center;
+            }
+
+            #pesquisa-jogo {
+                width: 80%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ================================================= -->
+    <!-- CABEÇALHO -->
+    <!-- ================================================= -->
+
+    <h1>
+        <em>APRENDA MAIS SOBRE JOGOS</em>
+    </h1>
+
+    <h2>
+        Conheça um pouco mais sobre um jogo do seu interesse
+    </h2>
+
+    <br>
+
+    <hr>
+
+
+    <!-- ================================================= -->
+    <!-- PESQUISA -->
+    <!-- ================================================= -->
+
+    <div class="area-pesquisa">
+
+        <input
+            type="text"
+            id="pesquisa-jogo"
+            placeholder="🔎 Pesquisar jogo..."
+            oninput="pesquisarJogos()"
+        >
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- INTRODUÇÃO -->
+    <!-- ================================================= -->
+
+    <p>
+
+        <strong>Bem-vindo(a)!</strong>
+
+        Aqui você aprenderá sobre os seus jogos favoritos
+        ou jogos que esteja interessado.
+
+        Temos várias categorias de jogos que você pode curtir,
+        como Ação, Aventura, RPG, Sandbox, MMO e muito mais.
+
+        Basta procurar pelo nome ou buscar pela categoria
+        em que ele se encaixa.
+
+    </p>
+
+
+    <!-- ================================================= -->
+    <!-- SEKIRO -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Sekiro: Shadows Die Twice</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg"
+            alt="Uma imagem do jogo Sekiro"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Sekiro: Shadows Die Twice</li>
+
+            <li>Classificação: Ação-aventura e RPG</li>
+
+            <li>
+                Desenvolvido pela FromSoftware
+                e publicado pela Activision
+            </li>
+
+            <li>Lançamento: 22 de março de 2019</li>
+
+            <li>Mais de 10 milhões de cópias vendidas</li>
+
+            <li>
+                Plataformas: PlayStation 4,
+                Xbox One e Microsoft Windows
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Sekiro:_Shadows_Die_Twice"
+            target="_blank"
+        >
+            Saiba mais sobre Sekiro
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- RESIDENT EVIL REQUIEM -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Resident Evil Requiem</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://cms-assets.xboxservices.com/assets/11/7b/117ba6f9-d083-4c19-9b5c-3bd9c6fcf5bb.jpg?n=Resident-Evil_Multi-Hero-Large-0_RE-Requiem_1283x720_02.jpg"
+            alt="Jogo Resident Evil Requiem"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Resident Evil Requiem</li>
+
+            <li>
+                Classificação: Survival Horror,
+                ação e aventura
+            </li>
+
+            <li>Desenvolvido pela Capcom</li>
+
+            <li>Lançamento: 27 de fevereiro de 2026</li>
+
+            <li>
+                Plataformas: PlayStation 5,
+                Nintendo Switch 2,
+                Xbox Series X|S e Microsoft Windows
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Resident_Evil_Requiem"
+            target="_blank"
+        >
+            Saiba mais sobre Resident Evil Requiem
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- MARIO KART -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Mario Kart</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_656/b_white/f_auto/q_auto/store/software/switch/70010000000153/de697f487a36d802dd9a5ff0341f717c8486221f2f1219b675af37aca63bc453"
+            alt="Mario Kart"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Mario Kart</li>
+
+            <li>
+                Classificação: Corrida, ação e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Nintendo
+            </li>
+
+            <li>Plataforma: Nintendo Switch</li>
+
+            <li>
+                O jogador pode escolher diversos personagens
+                do universo Mario para disputar corridas.
+            </li>
+
+            <li>
+                Possui modos para um jogador e multiplayer.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Mario_Kart"
+            target="_blank"
+        >
+            Saiba mais sobre Mario Kart
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- POKÉMON LEGENDS Z-A -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Pokémon Legends: Z-A</h1>
+
+        <img
+            class="pokemon-img"
+            src="https://upload.wikimedia.org/wikipedia/pt/thumb/2/2d/Pokemon_Legends_Z-A_Key_Art_Logo.png/250px-Pokemon_Legends_Z-A_Key_Art_Logo.png"
+            alt="Pokémon Legends Z-A"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Pokémon Legends: Z-A</li>
+
+            <li>
+                Classificação: RPG, ação e aventura
+            </li>
+
+            <li>Desenvolvido pela Game Freak</li>
+
+            <li>
+                Publicado pela Nintendo e The Pokémon Company
+            </li>
+
+            <li>Lançamento: 16 de outubro de 2025</li>
+
+            <li>
+                Plataformas: Nintendo Switch
+                e Nintendo Switch 2
+            </li>
+
+            <li>
+                O jogo se passa na cidade de Lumiose,
+                na região de Kalos.
+            </li>
+
+            <li>
+                O jogador pode explorar a cidade
+                e participar de batalhas Pokémon.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Pok%C3%A9mon_Legends:_Z-A"
+            target="_blank"
+        >
+            Saiba mais sobre Pokémon Legends: Z-A
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- THE LAST OF US -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>The Last of Us</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsB6kI40zwqBEPxxQjkzMNeKryrFFL03xj1wV2BhN6ug&s=10"
+            alt="The Last of Us Part I"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: The Last of Us Part I</li>
+
+            <li>
+                Classificação: Ação, aventura
+                e survival horror
+            </li>
+
+            <li>Desenvolvido pela Naughty Dog</li>
+
+            <li>
+                Publicado pela Sony Interactive Entertainment
+            </li>
+
+            <li>Lançamento original: 14 de junho de 2013</li>
+
+            <li>
+                Plataformas: PlayStation 3,
+                PlayStation 4, PlayStation 5 e PC
+            </li>
+
+            <li>
+                A história acompanha Joel e Ellie
+                em uma jornada por um mundo devastado
+                por uma pandemia.
+            </li>
+
+            <li>
+                O jogo combina exploração, combate,
+                sobrevivência e uma narrativa cinematográfica.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/The_Last_of_Us"
+            target="_blank"
+        >
+            Saiba mais sobre The Last of Us
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- POKÉMON UNITE -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Pokémon UNITE</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://m.media-amazon.com/images/M/MV5BYmVhNzRiMGQtZTE5Mi00ZjViLTkxN2EtMDBkMzYxMWFlMmUzXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+            alt="Pokémon UNITE"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Pokémon UNITE</li>
+
+            <li>
+                Classificação: MOBA, estratégia e ação
+            </li>
+
+            <li>Desenvolvido pela TiMi Studios</li>
+
+            <li>Publicado pela The Pokémon Company</li>
+
+            <li>
+                Lançamento: 21 de julho de 2021
+            </li>
+
+            <li>
+                Plataformas: Nintendo Switch,
+                Android e iOS
+            </li>
+
+            <li>
+                As partidas colocam duas equipes
+                de cinco jogadores para disputar pontos.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Pok%C3%A9mon_Unite"
+            target="_blank"
+        >
+            Saiba mais sobre Pokémon UNITE
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- GOD OF WAR -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>God of War</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg"
+            alt="God of War"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: God of War</li>
+
+            <li>Classificação: Ação e aventura</li>
+
+            <li>
+                Desenvolvido pela Santa Monica Studio
+            </li>
+
+            <li>
+                Publicado pela Sony Interactive Entertainment
+            </li>
+
+            <li>Lançamento: 20 de abril de 2018</li>
+
+            <li>
+                Plataformas: PlayStation 4,
+                PlayStation 5 e PC
+            </li>
+
+            <li>
+                A história acompanha Kratos
+                e seu filho Atreus em uma jornada
+                pelo mundo da mitologia nórdica.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/God_of_War_(jogo_eletr%C3%B4nico_de_2018)"
+            target="_blank"
+        >
+            Saiba mais sobre God of War
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- VALORANT -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>VALORANT</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://image.gameapps.hk/images/202105/05/riot-games-valorant-release-00.jpg"
+            alt="VALORANT"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: VALORANT</li>
+
+            <li>
+                Classificação: Tiro em primeira pessoa,
+                ação e estratégia
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Riot Games
+            </li>
+
+            <li>Lançamento: 2 de junho de 2020</li>
+
+            <li>
+                Plataformas: PC, PlayStation 5
+                e Xbox Series X|S
+            </li>
+
+            <li>
+                O jogo coloca equipes de agentes
+                com habilidades diferentes umas contra
+                as outras em partidas competitivas.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Valorant"
+            target="_blank"
+        >
+            Saiba mais sobre VALORANT
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- TERRARIA -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Terraria</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg"
+            alt="Terraria"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Terraria</li>
+
+            <li>
+                Classificação: Sandbox, aventura,
+                ação e RPG
+            </li>
+
+            <li>Desenvolvido pela Re-Logic</li>
+
+            <li>Lançamento: 16 de maio de 2011</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox, Nintendo Switch e dispositivos móveis
+            </li>
+
+            <li>
+                O jogador pode explorar, construir,
+                minerar e enfrentar diversos inimigos e chefes.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Terraria"
+            target="_blank"
+        >
+            Saiba mais sobre Terraria
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- DEAD CELLS -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Dead Cells</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg"
+            alt="Dead Cells"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Dead Cells</li>
+
+            <li>
+                Classificação: Roguelike,
+                Metroidvania e ação
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Motion Twin
+            </li>
+
+            <li>Lançamento: 7 de agosto de 2018</li>
+
+            <li>
+                Plataformas: PC, Nintendo Switch,
+                PlayStation 4, Xbox One, iOS e Android
+            </li>
+
+            <li>
+                O jogo combina exploração,
+                combate rápido e mapas gerados
+                de maneira procedural.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Dead_Cells"
+            target="_blank"
+        >
+            Saiba mais sobre Dead Cells
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- RAYMAN -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Rayman Legends</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://monstervine.com/wp-content/uploads/2013/04/RL_ONLINE_CHALLENGES_KEY_ART.jpg"
+            alt="Rayman Legends"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Rayman Legends</li>
+
+            <li>
+                Classificação: Plataforma
+                e ação-aventura
+            </li>
+
+            <li>
+                Desenvolvido pela Ubisoft Montpellier
+            </li>
+
+            <li>Publicado pela Ubisoft</li>
+
+            <li>Lançamento: 30 de agosto de 2013</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox, Nintendo Switch e outras
+            </li>
+
+            <li>
+                O jogo apresenta fases de plataforma,
+                desafios musicais e possibilidade
+                de jogar com vários personagens.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Rayman_Legends"
+            target="_blank"
+        >
+            Saiba mais sobre Rayman Legends
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- MINECRAFT -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Minecraft</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbkGH1OBRZVCBaiaK5RIjlkM9xw7Yb-sH74kegJTWlrQ&s=10"
+            alt="Minecraft"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Minecraft</li>
+
+            <li>
+                Classificação: Sandbox, sobrevivência,
+                aventura e construção
+            </li>
+
+            <li>
+                Desenvolvido originalmente pela Mojang Studios
+            </li>
+
+            <li>
+                Publicado pela Mojang Studios
+                e Xbox Game Studios
+            </li>
+
+            <li>
+                Lançamento inicial: 18 de novembro de 2011
+            </li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox, Nintendo Switch, Android e iOS
+            </li>
+
+            <li>
+                O jogador pode explorar mundos gerados
+                aleatoriamente, construir estruturas,
+                coletar recursos e enfrentar monstros.
+            </li>
+
+            <li>
+                Possui modos Sobrevivência, Criativo,
+                Aventura e Espectador.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Minecraft"
+            target="_blank"
+        >
+            Saiba mais sobre Minecraft
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- SUPER SMASH BROS -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Super Smash Bros. Ultimate</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://assets.nintendo.com/image/upload/q_auto/dpr_auto/f_auto/c_fill,w_1200/ncom/en_US/games/switch/s/super-smash-bros-ultimate-switch/hero"
+            alt="Super Smash Bros. Ultimate"
+        >
+
+        <ul>
+
+            <li>
+                Nome do jogo: Super Smash Bros. Ultimate
+            </li>
+
+            <li>
+                Classificação: Luta, ação e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido pela Bandai Namco Studios
+                e Sora Ltd.
+            </li>
+
+            <li>
+                Publicado pela Nintendo
+            </li>
+
+            <li>
+                Lançamento: 7 de dezembro de 2018
+            </li>
+
+            <li>
+                Plataforma: Nintendo Switch
+            </li>
+
+            <li>
+                O jogo reúne diversos personagens
+                famosos de diferentes franquias
+                em batalhas de luta.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Super_Smash_Bros._Ultimate"
+            target="_blank"
+        >
+            Saiba mais sobre Super Smash Bros. Ultimate
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- MARVEL SPIDER-MAN -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Marvel's Spider-Man</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg"
+            alt="Marvel's Spider-Man"
+        >
+
+        <ul>
+
+            <li>
+                Nome do jogo: Marvel's Spider-Man
+            </li>
+
+            <li>
+                Classificação: Ação e aventura
+            </li>
+
+            <li>
+                Desenvolvido pela Insomniac Games
+            </li>
+
+            <li>
+                Publicado pela Sony Interactive Entertainment
+            </li>
+
+            <li>
+                Lançamento original: 7 de setembro de 2018
+            </li>
+
+            <li>
+                Plataformas: PlayStation 4,
+                PlayStation 5 e PC
+            </li>
+
+            <li>
+                O jogador controla Peter Parker,
+                usando os poderes do Homem-Aranha
+                para combater criminosos em Nova York.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Marvel%27s_Spider-Man"
+            target="_blank"
+        >
+            Saiba mais sobre Marvel's Spider-Man
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- MARVEL RIVALS -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Marvel Rivals</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2767030/header.jpg"
+            alt="Marvel Rivals"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Marvel Rivals</li>
+
+            <li>
+                Classificação: Hero shooter,
+                ação e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela NetEase Games
+            </li>
+
+            <li>
+                Lançamento: 6 de dezembro de 2024
+            </li>
+
+            <li>
+                Plataformas: PC, PlayStation 5
+                e Xbox Series X|S
+            </li>
+
+            <li>
+                O jogo apresenta heróis e vilões
+                da Marvel em batalhas entre equipes.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Marvel_Rivals"
+            target="_blank"
+        >
+            Saiba mais sobre Marvel Rivals
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- POKÉMON SCARLET -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Pokémon Scarlet</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://assets.nintendo.com/image/upload/q_auto/dpr_auto/f_auto/c_fill,w_1200/ncom/en_US/games/switch/p/pokemon-scarlet-switch/hero"
+            alt="Pokémon Scarlet"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Pokémon Scarlet</li>
+
+            <li>
+                Classificação: RPG, aventura e ação
+            </li>
+
+            <li>Desenvolvido pela Game Freak</li>
+
+            <li>
+                Publicado pela Nintendo e The Pokémon Company
+            </li>
+
+            <li>
+                Lançamento: 18 de novembro de 2022
+            </li>
+
+            <li>
+                Plataforma: Nintendo Switch
+            </li>
+
+            <li>
+                O jogo apresenta a região de Paldea,
+                onde o jogador pode explorar livremente
+                e capturar diversos Pokémon.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Pok%C3%A9mon_Scarlet_e_Violet"
+            target="_blank"
+        >
+            Saiba mais sobre Pokémon Scarlet
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- WORMS -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Worms</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/70640/header.jpg"
+            alt="Worms"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Worms</li>
+
+            <li>
+                Classificação: Estratégia, ação
+                e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Team17
+            </li>
+
+            <li>
+                Lançamento: 30 de outubro de 1995
+            </li>
+
+            <li>
+                Plataformas: PC e outras plataformas
+            </li>
+
+            <li>
+                O jogo coloca equipes de vermes
+                em batalhas utilizando diferentes
+                armas e estratégias.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Worms_(jogo_eletr%C3%B4nico)"
+            target="_blank"
+        >
+            Saiba mais sobre Worms
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- GTA V -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Grand Theft Auto V</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg"
+            alt="Grand Theft Auto V"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Grand Theft Auto V</li>
+
+            <li>
+                Classificação: Ação, aventura
+                e mundo aberto
+            </li>
+
+            <li>
+                Desenvolvido pela Rockstar North
+            </li>
+
+            <li>
+                Publicado pela Rockstar Games
+            </li>
+
+            <li>
+                Lançamento original: 17 de setembro de 2013
+            </li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e outras plataformas
+            </li>
+
+            <li>
+                O jogo apresenta um enorme mundo aberto
+                baseado no sul da Califórnia.
+            </li>
+
+            <li>
+                A campanha acompanha Michael,
+                Franklin e Trevor.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Grand_Theft_Auto_V"
+            target="_blank"
+        >
+            Saiba mais sobre GTA V
+        </a>
+
+    </div>
+    
+    <!-- ================================================= -->
+    <!-- FORTNITE -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Fortnite</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://s2-techtudo.glbimg.com/cN3Lmlxu-4CPZSZWcNTZMTc3F10=/0x0:1920x1080/984x0/smart/filters:strip_icc()/s.glbimg.com/po/tt2/f/original/2017/07/31/fortnite_destaque_2.jpg"
+            alt="Fortnite"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Fortnite</li>
+
+            <li>
+                Classificação: Battle Royale,
+                ação, tiro e construção
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Epic Games
+            </li>
+
+            <li>Lançamento: 25 de julho de 2017</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox, Nintendo Switch, Android e outras
+            </li>
+
+            <li>
+                O jogador participa de batalhas
+                contra outros jogadores em um grande
+                mapa, buscando ser o último sobrevivente.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Fortnite"
+            target="_blank"
+        >
+            Saiba mais sobre Fortnite
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- ROBLOX -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Roblox</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBU9kKgJqHBty5HF6YT3Bm0osXVh6dOQSGLNXmpr2yOJw3JA1FueAfRlN_&s=10"
+            alt="Roblox"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Roblox</li>
+
+            <li>
+                Classificação: Sandbox,
+                aventura e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Roblox Corporation
+            </li>
+
+            <li>Lançamento: 1 de setembro de 2006</li>
+
+            <li>
+                Plataformas: PC, Xbox,
+                PlayStation, Android e iOS
+            </li>
+
+            <li>
+                Os jogadores podem criar,
+                explorar e jogar milhares de experiências
+                criadas pela comunidade.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Roblox"
+            target="_blank"
+        >
+            Saiba mais sobre Roblox
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- ELDEN RING -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Elden Ring</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg"
+            alt="Elden Ring"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Elden Ring</li>
+
+            <li>
+                Classificação: RPG de ação,
+                aventura e mundo aberto
+            </li>
+
+            <li>Desenvolvido pela FromSoftware</li>
+
+            <li>Publicado pela Bandai Namco Entertainment</li>
+
+            <li>Lançamento: 25 de fevereiro de 2022</li>
+
+            <li>
+                Plataformas: PC, PlayStation 4,
+                PlayStation 5, Xbox One e Xbox Series X|S
+            </li>
+
+            <li>
+                O jogador explora as Terras Intermédias,
+                enfrentando inimigos, chefes e descobrindo
+                diferentes áreas do mundo.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Elden_Ring"
+            target="_blank"
+        >
+            Saiba mais sobre Elden Ring
+        </a>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CALL OF DUTY -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Call of Duty</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/header.jpg"
+            alt="Call of Duty"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Call of Duty</li>
+
+            <li>
+                Classificação: Tiro em primeira pessoa,
+                ação e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido por diferentes estúdios
+                da franquia Call of Duty
+            </li>
+
+            <li>
+                Publicado pela Activision
+            </li>
+
+            <li>
+                A franquia começou em 2003
+            </li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e outras plataformas
+            </li>
+
+            <li>
+                A série possui campanhas,
+                modos multiplayer e diferentes
+                experiências de combate.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Call_of_Duty"
+            target="_blank"
+        >
+            Saiba mais sobre Call of Duty
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FIFA -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>EA Sports FC 24</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2195250/header.jpg"
+            alt="EA Sports FC 24"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: EA Sports FC 24</li>
+
+            <li>
+                Classificação: Esportes e futebol
+            </li>
+
+            <li>
+                Desenvolvido pela EA Vancouver
+                e EA Romania
+            </li>
+
+            <li>
+                Publicado pela Electronic Arts
+            </li>
+
+            <li>Lançamento: 29 de setembro de 2023</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox, Nintendo Switch e outras
+            </li>
+
+            <li>
+                O jogo permite disputar partidas
+                de futebol com clubes e jogadores
+                de diferentes partes do mundo.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/EA_Sports_FC_24"
+            target="_blank"
+        >
+            Saiba mais sobre EA Sports FC 24
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- ROCKET LEAGUE -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Rocket League</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252950/header.jpg"
+            alt="Rocket League"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Rocket League</li>
+
+            <li>
+                Classificação: Esporte, corrida
+                e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Psyonix
+            </li>
+
+            <li>Lançamento: 7 de julho de 2015</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e Nintendo Switch
+            </li>
+
+            <li>
+                O jogo mistura futebol com carros,
+                permitindo que os jogadores disputem
+                partidas em arenas.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Rocket_League"
+            target="_blank"
+        >
+            Saiba mais sobre Rocket League
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- LEAGUE OF LEGENDS -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>League of Legends</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Ahri_0.jpg"
+            alt="League of Legends"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: League of Legends</li>
+
+            <li>
+                Classificação: MOBA,
+                estratégia e ação
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Riot Games
+            </li>
+
+            <li>Lançamento: 27 de outubro de 2009</li>
+
+            <li>
+                Plataforma: PC
+            </li>
+
+            <li>
+                Duas equipes de cinco jogadores
+                enfrentam-se em uma batalha para
+                destruir a base adversária.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/League_of_Legends"
+            target="_blank"
+        >
+            Saiba mais sobre League of Legends
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- OVERWATCH 2 -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Overwatch 2</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2357570/header.jpg"
+            alt="Overwatch 2"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Overwatch 2</li>
+
+            <li>
+                Classificação: Hero shooter,
+                ação e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Blizzard Entertainment
+            </li>
+
+            <li>Lançamento: 4 de outubro de 2022</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e Nintendo Switch
+            </li>
+
+            <li>
+                O jogo apresenta diferentes heróis,
+                cada um com habilidades próprias,
+                em partidas entre equipes.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Overwatch_2"
+            target="_blank"
+        >
+            Saiba mais sobre Overwatch 2
+        </a>
+
+    </div>
+
+
+   
+
+
+    <!-- ================================================= -->
+    <!-- CUPHEAD -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Cuphead</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/268910/header.jpg"
+            alt="Cuphead"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Cuphead</li>
+
+            <li>
+                Classificação: Plataforma,
+                ação e run and gun
+            </li>
+
+            <li>
+                Desenvolvido e publicado pelo Studio MDHR
+            </li>
+
+            <li>Lançamento: 29 de setembro de 2017</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e Nintendo Switch
+            </li>
+
+            <li>
+                O jogo possui um estilo visual inspirado
+                em desenhos animados clássicos e apresenta
+                batalhas contra diversos chefes.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Cuphead"
+            target="_blank"
+        >
+            Saiba mais sobre Cuphead
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- DARK SOULS III -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Dark Souls III</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/374320/header.jpg"
+            alt="Dark Souls III"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Dark Souls III</li>
+
+            <li>
+                Classificação: RPG de ação,
+                aventura e fantasia
+            </li>
+
+            <li>Desenvolvido pela FromSoftware</li>
+
+            <li>
+                Publicado pela Bandai Namco Entertainment
+            </li>
+
+            <li>Lançamento: 12 de abril de 2016</li>
+
+            <li>
+                Plataformas: PC, PlayStation 4
+                e Xbox One
+            </li>
+
+            <li>
+                O jogador explora um mundo sombrio,
+                enfrentando inimigos e chefes
+                extremamente desafiadores.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Dark_Souls_III"
+            target="_blank"
+        >
+            Saiba mais sobre Dark Souls III
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- AMONG US -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Among Us</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/945360/header.jpg"
+            alt="Among Us"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Among Us</li>
+
+            <li>
+                Classificação: Multiplayer,
+                estratégia e ação
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Innersloth
+            </li>
+
+            <li>Lançamento: 15 de junho de 2018</li>
+
+            <li>
+                Plataformas: PC, Android,
+                iOS, Nintendo Switch, PlayStation e Xbox
+            </li>
+
+            <li>
+                Os jogadores precisam realizar tarefas
+                enquanto tentam descobrir quais jogadores
+                são os impostores.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Among_Us"
+            target="_blank"
+        >
+            Saiba mais sobre Among Us
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- FALL GUYS -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Fall Guys</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1097150/header.jpg"
+            alt="Fall Guys"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Fall Guys</li>
+
+            <li>
+                Classificação: Battle Royale,
+                plataforma e multiplayer
+            </li>
+
+            <li>
+                Desenvolvido pela Mediatonic
+            </li>
+
+            <li>
+                Publicado pela Epic Games
+            </li>
+
+            <li>Lançamento: 4 de agosto de 2020</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e Nintendo Switch
+            </li>
+
+            <li>
+                Os jogadores participam de desafios
+                e obstáculos tentando ser o último
+                participante restante.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Fall_Guys"
+            target="_blank"
+        >
+            Saiba mais sobre Fall Guys
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- SUBNAUTICA -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>Subnautica</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg"
+            alt="Subnautica"
+        >
+
+        <ul>
+
+            <li>Nome do jogo: Subnautica</li>
+
+            <li>
+                Classificação: Sobrevivência,
+                aventura e exploração
+            </li>
+
+            <li>
+                Desenvolvido e publicado pela Unknown Worlds Entertainment
+            </li>
+
+            <li>Lançamento: 23 de janeiro de 2018</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e Nintendo Switch
+            </li>
+
+            <li>
+                O jogador explora um planeta alienígena
+                coberto por oceanos, coletando recursos,
+                construindo equipamentos e tentando sobreviver.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/Subnautica"
+            target="_blank"
+        >
+            Saiba mais sobre Subnautica
+        </a>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- THE WITCHER 3 -->
+    <!-- ================================================= -->
+
+    <div class="jogo">
+
+        <h1>The Witcher 3: Wild Hunt</h1>
+
+        <img
+            class="banner-jogo"
+            src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg"
+            alt="The Witcher 3"
+        >
+
+        <ul>
+
+            <li>
+                Nome do jogo: The Witcher 3: Wild Hunt
+            </li>
+
+            <li>
+                Classificação: RPG,
+                ação e aventura
+            </li>
+
+            <li>
+                Desenvolvido pela CD Projekt Red
+            </li>
+
+            <li>
+                Publicado pela CD Projekt
+            </li>
+
+            <li>Lançamento: 19 de maio de 2015</li>
+
+            <li>
+                Plataformas: PC, PlayStation,
+                Xbox e Nintendo Switch
+            </li>
+
+            <li>
+                O jogador controla Geralt de Rívia
+                em uma grande aventura por um mundo aberto.
+            </li>
+
+        </ul>
+
+        <a
+            href="https://pt.wikipedia.org/wiki/The_Witcher_3:_Wild_Hunt"
+            target="_blank"
+        >
+            Saiba mais sobre The Witcher 3
+        </a>
+
+    </div>
+
+    <!-- ================================================= -->
+<!-- HOLLOW KNIGHT -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Hollow Knight</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/367520/header.jpg"
+        alt="Hollow Knight"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Hollow Knight</li>
+
+        <li>
+            Classificação: Metroidvania,
+            ação e aventura
+        </li>
+
+        <li>
+            Desenvolvido e publicado pela Team Cherry
+        </li>
+
+        <li>Lançamento: 24 de fevereiro de 2017</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e Nintendo Switch
+        </li>
+
+        <li>
+            O jogador explora o enorme reino
+            subterrâneo de Hallownest.
+        </li>
+
+        <li>
+            O jogo possui exploração,
+            combates contra inimigos e chefes
+            e diversas habilidades para desbloquear.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Hollow_Knight"
+        target="_blank"
+    >
+        Saiba mais sobre Hollow Knight
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- CYBERPUNK 2077 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Cyberpunk 2077</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg"
+        alt="Cyberpunk 2077"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Cyberpunk 2077</li>
+
+        <li>
+            Classificação: RPG, ação,
+            aventura e mundo aberto
+        </li>
+
+        <li>
+            Desenvolvido pela CD Projekt Red
+        </li>
+
+        <li>
+            Publicado pela CD Projekt
+        </li>
+
+        <li>Lançamento: 10 de dezembro de 2020</li>
+
+        <li>
+            Plataformas: PC, PlayStation 4,
+            PlayStation 5, Xbox One e Xbox Series X|S
+        </li>
+
+        <li>
+            O jogador controla V,
+            um mercenário que vive em Night City.
+        </li>
+
+        <li>
+            O jogo possui um grande mundo aberto,
+            missões, combate e diferentes escolhas
+            que podem alterar a história.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Cyberpunk_2077"
+        target="_blank"
+    >
+        Saiba mais sobre Cyberpunk 2077
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FIFA 23 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>FIFA 23</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1811260/header.jpg"
+        alt="FIFA 23"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: FIFA 23</li>
+
+        <li>
+            Classificação: Esporte, futebol
+            e multiplayer
+        </li>
+
+        <li>
+            Desenvolvido pela EA Vancouver
+            e EA Romania
+        </li>
+
+        <li>
+            Publicado pela Electronic Arts
+        </li>
+
+        <li>Lançamento: 30 de setembro de 2022</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e Nintendo Switch
+        </li>
+
+        <li>
+            O jogo apresenta diversos clubes,
+            seleções, campeonatos e modos de jogo.
+        </li>
+
+        <li>
+            FIFA 23 foi o último jogo da série
+            a utilizar oficialmente o nome FIFA.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/FIFA_23"
+        target="_blank"
+    >
+        Saiba mais sobre FIFA 23
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- BRAWL STARS -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Brawl Stars</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS-4Ncap2YYtmYo5IDY5A4s2krj6ZFSy94iWGtcosDbHu6bSFAp7RiafCrk&s=10"
+        alt="Brawl Stars"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Brawl Stars</li>
+
+        <li>
+            Classificação: Ação,
+            estratégia e multiplayer
+        </li>
+
+        <li>
+            Desenvolvido e publicado pela Supercell
+        </li>
+
+        <li>Lançamento: 12 de dezembro de 2018</li>
+
+        <li>
+            Plataformas: Android e iOS
+        </li>
+
+        <li>
+            O jogo possui diversos modos
+            de batalha e personagens chamados
+            Brawlers.
+        </li>
+
+        <li>
+            Os jogadores podem competir
+            individualmente ou em equipes.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Brawl_Stars"
+        target="_blank"
+    >
+        Saiba mais sobre Brawl Stars
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- RED DEAD REDEMPTION 2 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Red Dead Redemption 2</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg"
+        alt="Red Dead Redemption 2"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: Red Dead Redemption 2
+        </li>
+
+        <li>
+            Classificação: Ação, aventura
+            e mundo aberto
+        </li>
+
+        <li>
+            Desenvolvido pela Rockstar Studios
+        </li>
+
+        <li>
+            Publicado pela Rockstar Games
+        </li>
+
+        <li>Lançamento: 26 de outubro de 2018</li>
+
+        <li>
+            Plataformas: PlayStation 4,
+            Xbox One e PC
+        </li>
+
+        <li>
+            O jogo acompanha Arthur Morgan
+            e a gangue Van der Linde
+            no Velho Oeste americano.
+        </li>
+
+        <li>
+            Possui um enorme mundo aberto
+            para explorar.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Red_Dead_Redemption_2"
+        target="_blank"
+    >
+        Saiba mais sobre Red Dead Redemption 2
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- APEX LEGENDS -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Apex Legends</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1172470/header.jpg"
+        alt="Apex Legends"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: Apex Legends
+        </li>
+
+        <li>
+            Classificação: Battle Royale,
+            tiro em primeira pessoa e ação
+        </li>
+
+        <li>
+            Desenvolvido pela Respawn Entertainment
+        </li>
+
+        <li>
+            Publicado pela Electronic Arts
+        </li>
+
+        <li>Lançamento: 4 de fevereiro de 2019</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e Nintendo Switch
+        </li>
+
+        <li>
+            O jogo apresenta personagens
+            com habilidades únicas chamados Legends.
+        </li>
+
+        <li>
+            Os jogadores formam equipes
+            e competem para ser a última equipe
+            sobrevivente.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Apex_Legends"
+        target="_blank"
+    >
+        Saiba mais sobre Apex Legends
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- POKÉMON GO -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Pokémon GO</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg"
+        alt="Pokémon GO"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Pokémon GO</li>
+
+        <li>
+            Classificação: RPG,
+            aventura e realidade aumentada
+        </li>
+
+        <li>
+            Desenvolvido pela Niantic
+        </li>
+
+        <li>
+            Publicado pela Niantic e The Pokémon Company
+        </li>
+
+        <li>Lançamento: 6 de julho de 2016</li>
+
+        <li>
+            Plataformas: Android e iOS
+        </li>
+
+        <li>
+            O jogador pode explorar locais reais
+            para encontrar e capturar Pokémon.
+        </li>
+
+        <li>
+            O jogo utiliza recursos de localização
+            e realidade aumentada.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Pok%C3%A9mon_GO"
+        target="_blank"
+    >
+        Saiba mais sobre Pokémon GO
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- ARK: SURVIVAL EVOLVED -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>ARK: Survival Evolved</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/346110/header.jpg"
+        alt="ARK Survival Evolved"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: ARK: Survival Evolved
+        </li>
+
+        <li>
+            Classificação: Sobrevivência,
+            ação, aventura e mundo aberto
+        </li>
+
+        <li>
+            Desenvolvido pela Studio Wildcard
+        </li>
+
+        <li>
+            Publicado pela Studio Wildcard
+        </li>
+
+        <li>Lançamento: 29 de agosto de 2017</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox, Nintendo Switch e outras
+        </li>
+
+        <li>
+            O jogador precisa sobreviver
+            em um mundo habitado por dinossauros
+            e outras criaturas.
+        </li>
+
+        <li>
+            É possível coletar recursos,
+            construir bases, fabricar equipamentos
+            e domesticar criaturas.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Ark:_Survival_Evolved"
+        target="_blank"
+    >
+        Saiba mais sobre ARK: Survival Evolved
+    </a>
+
+</div>
+<!-- ================================================= -->
+<!-- GOD OF WAR RAGNARÖK -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>God of War Ragnarök</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg"
+        alt="God of War Ragnarök"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: God of War Ragnarök</li>
+
+        <li>Classificação: Ação e aventura</li>
+
+        <li>Desenvolvido pela Santa Monica Studio</li>
+
+        <li>Publicado pela Sony Interactive Entertainment</li>
+
+        <li>Lançamento: 9 de novembro de 2022</li>
+
+        <li>
+            Plataformas: PlayStation 4,
+            PlayStation 5 e PC
+        </li>
+
+        <li>
+            Kratos e Atreus continuam sua jornada
+            pela mitologia nórdica.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/God_of_War_Ragnar%C3%B6k"
+        target="_blank"
+    >
+        Saiba mais sobre God of War Ragnarök
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- THE LAST OF US PART II -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>The Last of Us Part II</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2531310/header.jpg"
+        alt="The Last of Us Part II"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: The Last of Us Part II</li>
+
+        <li>
+            Classificação: Ação, aventura
+            e survival horror
+        </li>
+
+        <li>Desenvolvido pela Naughty Dog</li>
+
+        <li>
+            Publicado pela Sony Interactive Entertainment
+        </li>
+
+        <li>Lançamento: 19 de junho de 2020</li>
+
+        <li>
+            Plataformas: PlayStation 4 e PlayStation 5
+        </li>
+
+        <li>
+            A história acompanha Ellie
+            em uma jornada marcada por conflitos,
+            sobrevivência e vingança.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/The_Last_of_Us_Part_II"
+        target="_blank"
+    >
+        Saiba mais sobre The Last of Us Part II
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- RESIDENT EVIL 4 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Resident Evil 4</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg"
+        alt="Resident Evil 4"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Resident Evil 4</li>
+
+        <li>
+            Classificação: Survival horror,
+            ação e aventura
+        </li>
+
+        <li>Desenvolvido pela Capcom</li>
+
+        <li>Publicado pela Capcom</li>
+
+        <li>Lançamento: 24 de março de 2023</li>
+
+        <li>
+            Plataformas: PC, PlayStation 4,
+            PlayStation 5 e Xbox Series X|S
+        </li>
+
+        <li>
+            O jogador controla Leon S. Kennedy
+            durante uma missão para resgatar
+            a filha do presidente dos Estados Unidos.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Resident_Evil_4"
+        target="_blank"
+    >
+        Saiba mais sobre Resident Evil 4
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- RESIDENT EVIL VILLAGE -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Resident Evil Village</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/header.jpg"
+        alt="Resident Evil Village"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Resident Evil Village</li>
+
+        <li>
+            Classificação: Survival horror,
+            ação e aventura
+        </li>
+
+        <li>Desenvolvido pela Capcom</li>
+
+        <li>Publicado pela Capcom</li>
+
+        <li>Lançamento: 7 de maio de 2021</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e outras
+        </li>
+
+        <li>
+            A história acompanha Ethan Winters
+            em uma vila misteriosa.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Resident_Evil_Village"
+        target="_blank"
+    >
+        Saiba mais sobre Resident Evil Village
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- ASSASSIN'S CREED VALHALLA -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Assassin's Creed Valhalla</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2208920/header.jpg"
+        alt="Assassin's Creed Valhalla"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: Assassin's Creed Valhalla
+        </li>
+
+        <li>
+            Classificação: Ação, aventura
+            e RPG
+        </li>
+
+        <li>
+            Desenvolvido pela Ubisoft Montreal
+        </li>
+
+        <li>Publicado pela Ubisoft</li>
+
+        <li>Lançamento: 10 de novembro de 2020</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e outras
+        </li>
+
+        <li>
+            O jogador controla Eivor,
+            um guerreiro viking que viaja
+            para a Inglaterra.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Assassin%27s_Creed_Valhalla"
+        target="_blank"
+    >
+        Saiba mais sobre Assassin's Creed Valhalla
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- ASSASSIN'S CREED ODYSSEY -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Assassin's Creed Odyssey</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/812140/header.jpg"
+        alt="Assassin's Creed Odyssey"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: Assassin's Creed Odyssey
+        </li>
+
+        <li>
+            Classificação: RPG, ação
+            e aventura
+        </li>
+
+        <li>
+            Desenvolvido pela Ubisoft Quebec
+        </li>
+
+        <li>Publicado pela Ubisoft</li>
+
+        <li>Lançamento: 5 de outubro de 2018</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e Nintendo Switch
+        </li>
+
+        <li>
+            O jogo se passa na Grécia Antiga
+            e permite explorar um grande mundo aberto.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Assassin%27s_Creed_Odyssey"
+        target="_blank"
+    >
+        Saiba mais sobre Assassin's Creed Odyssey
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FAR CRY 5 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Far Cry 5</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/552520/header.jpg"
+        alt="Far Cry 5"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Far Cry 5</li>
+
+        <li>
+            Classificação: Tiro em primeira pessoa,
+            ação e aventura
+        </li>
+
+        <li>
+            Desenvolvido pela Ubisoft Montreal
+        </li>
+
+        <li>Publicado pela Ubisoft</li>
+
+        <li>Lançamento: 27 de março de 2018</li>
+
+        <li>
+            Plataformas: PC, PlayStation
+            e Xbox
+        </li>
+
+        <li>
+            O jogo se passa no condado fictício
+            de Hope County, Montana.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Far_Cry_5"
+        target="_blank"
+    >
+        Saiba mais sobre Far Cry 5
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FORZA HORIZON 5 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Forza Horizon 5</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg"
+        alt="Forza Horizon 5"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Forza Horizon 5</li>
+
+        <li>
+            Classificação: Corrida,
+            esporte e mundo aberto
+        </li>
+
+        <li>
+            Desenvolvido pela Playground Games
+        </li>
+
+        <li>
+            Publicado pela Xbox Game Studios
+        </li>
+
+        <li>Lançamento: 9 de novembro de 2021</li>
+
+        <li>
+            Plataformas: PC, Xbox One
+            e Xbox Series X|S
+        </li>
+
+        <li>
+            O jogo apresenta um grande mapa
+            inspirado no México.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Forza_Horizon_5"
+        target="_blank"
+    >
+        Saiba mais sobre Forza Horizon 5
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- GRAND THEFT AUTO IV -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Grand Theft Auto IV</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/12210/header.jpg"
+        alt="Grand Theft Auto IV"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: Grand Theft Auto IV
+        </li>
+
+        <li>
+            Classificação: Ação, aventura
+            e mundo aberto
+        </li>
+
+        <li>
+            Desenvolvido pela Rockstar North
+        </li>
+
+        <li>
+            Publicado pela Rockstar Games
+        </li>
+
+        <li>Lançamento: 29 de abril de 2008</li>
+
+        <li>
+            Plataformas: PC, PlayStation 3
+            e Xbox 360
+        </li>
+
+        <li>
+            A história acompanha Niko Bellic,
+            que chega a Liberty City em busca
+            de uma nova vida.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Grand_Theft_Auto_IV"
+        target="_blank"
+    >
+        Saiba mais sobre GTA IV
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- LEFT 4 DEAD 2 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Left 4 Dead 2</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/550/header.jpg"
+        alt="Left 4 Dead 2"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Left 4 Dead 2</li>
+
+        <li>
+            Classificação: Tiro,
+            ação, terror e multiplayer
+        </li>
+
+        <li>
+            Desenvolvido e publicado pela Valve
+        </li>
+
+        <li>Lançamento: 17 de novembro de 2009</li>
+
+        <li>
+            Plataformas: PC, Xbox 360
+        </li>
+
+        <li>
+            Os jogadores precisam trabalhar
+            em equipe para sobreviver a hordas
+            de zumbis.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Left_4_Dead_2"
+        target="_blank"
+    >
+        Saiba mais sobre Left 4 Dead 2
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- PORTAL 2 -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Portal 2</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/620/header.jpg"
+        alt="Portal 2"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Portal 2</li>
+
+        <li>
+            Classificação: Puzzle,
+            plataforma e ficção científica
+        </li>
+
+        <li>
+            Desenvolvido e publicado pela Valve
+        </li>
+
+        <li>Lançamento: 19 de abril de 2011</li>
+
+        <li>
+            Plataformas: PC, PlayStation 3,
+            Xbox 360 e Nintendo Switch
+        </li>
+
+        <li>
+            O jogador utiliza uma arma de portais
+            para solucionar diferentes quebra-cabeças.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Portal_2"
+        target="_blank"
+    >
+        Saiba mais sobre Portal 2
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- GTA ONLINE -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Grand Theft Auto Online</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3240220/header.jpg"
+        alt="GTA Online"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: Grand Theft Auto Online
+        </li>
+
+        <li>
+            Classificação: Ação, aventura
+            e mundo aberto
+        </li>
+
+        <li>
+            Desenvolvido pela Rockstar North
+        </li>
+
+        <li>
+            Publicado pela Rockstar Games
+        </li>
+
+        <li>Lançamento: 1 de outubro de 2013</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e outras
+        </li>
+
+        <li>
+            Os jogadores podem criar seus próprios
+            personagens e explorar Los Santos
+            em um mundo online.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Grand_Theft_Auto_Online"
+        target="_blank"
+    >
+        Saiba mais sobre GTA Online
+    </a>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- THE ELDER SCROLLS V SKYRIM -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>The Elder Scrolls V: Skyrim</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/489830/header.jpg"
+        alt="Skyrim"
+    >
+
+    <ul>
+
+        <li>
+            Nome do jogo: The Elder Scrolls V: Skyrim
+        </li>
+
+        <li>
+            Classificação: RPG,
+            ação e aventura
+        </li>
+
+        <li>
+            Desenvolvido pela Bethesda Game Studios
+        </li>
+
+        <li>
+            Publicado pela Bethesda Softworks
+        </li>
+
+        <li>Lançamento: 11 de novembro de 2011</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox e Nintendo Switch
+        </li>
+
+        <li>
+            O jogador explora a província
+            de Skyrim em um enorme mundo aberto.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/The_Elder_Scrolls_V:_Skyrim"
+        target="_blank"
+    >
+        Saiba mais sobre Skyrim
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- STARDew VALLEY -->
+<!-- ================================================= -->
+
+<div class="jogo">
+
+    <h1>Stardew Valley</h1>
+
+    <img
+        class="banner-jogo"
+        src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg"
+        alt="Stardew Valley"
+    >
+
+    <ul>
+
+        <li>Nome do jogo: Stardew Valley</li>
+
+        <li>
+            Classificação: RPG,
+            simulação e agricultura
+        </li>
+
+        <li>
+            Desenvolvido e publicado por ConcernedApe
+        </li>
+
+        <li>Lançamento: 26 de fevereiro de 2016</li>
+
+        <li>
+            Plataformas: PC, PlayStation,
+            Xbox, Nintendo Switch, Android e iOS
+        </li>
+
+        <li>
+            O jogador recebe uma antiga fazenda
+            e precisa transformá-la em um novo lar.
+        </li>
+
+    </ul>
+
+    <a
+        href="https://pt.wikipedia.org/wiki/Stardew_Valley"
+        target="_blank"
+    >
+        Saiba mais sobre Stardew Valley
+    </a>
+
+</div>
+
+
+
+
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================================= -->
+
+    <script>
+
+        /* =====================================================
+           CRIAR BOTÃO DE INFORMAÇÕES EM TODOS OS JOGOS
+           ===================================================== */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const jogos = document.querySelectorAll(".jogo");
+
+            jogos.forEach(function (jogo) {
+
+                const botao = document.createElement("button");
+
+                botao.className = "botao-informacoes";
+                botao.textContent = "👁️ Ver informações";
+
+                botao.addEventListener("click", function () {
+
+                    jogo.classList.toggle("mostrar-informacoes");
+
+                    if (jogo.classList.contains("mostrar-informacoes")) {
+
+                        botao.textContent = " Ocultar informações";
+
+                    } else {
+
+                        botao.textContent = " Ver informações";
+
+                    }
+
+                });
+
+                jogo.appendChild(botao);
+
+            });
+
+        });
+
+
+        /* =====================================================
+           PESQUISAR JOGOS PELO NOME
+           ===================================================== */
+
+        function pesquisarJogos() {
+
+            const campo = document.getElementById("pesquisa-jogo");
+
+            const pesquisa = campo.value.toLowerCase().trim();
+
+            const jogos = document.querySelectorAll(".jogo");
+
+            jogos.forEach(function (jogo) {
+
+                const titulo = jogo.querySelector("h1");
+
+                if (!titulo) {
+                    return;
+                }
+
+                const nomeJogo = titulo.textContent
+                    .toLowerCase()
+                    .trim();
+
+                if (nomeJogo.includes(pesquisa)) {
+
+                    jogo.classList.remove("oculto-pesquisa");
+
+                } else {
+
+                    jogo.classList.add("oculto-pesquisa");
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
